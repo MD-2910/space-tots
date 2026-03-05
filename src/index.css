@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-space-dark: #1A103C;
+  --color-space-light: #2D1B69;
+  --color-space-accent: #A06CD5;
+  --color-space-stars: #FFD700;
+
+  --font-display: 'Quicksand', 'sans-serif';
+  --font-sans: 'Inter', 'sans-serif';
+
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-space-dark text-white font-sans overflow-x-hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display text-white;
+  }
+}
+
+@utility glass-panel {
+  @apply bg-space-light/50 backdrop-blur-md border border-white/10 rounded-2xl shadow-xl;
+}
+
+@utility text-glow {
+  text-shadow: 0 0 10px rgba(160, 108, 213, 0.5);
+}
+
+/* Starry Background Effect */
+.stars-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle var(--duration) ease-in-out infinite;
+  opacity: var(--opacity);
+}
+
+@keyframes twinkle {
+
+  0%,
+  100% {
+    opacity: var(--opacity);
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+}
