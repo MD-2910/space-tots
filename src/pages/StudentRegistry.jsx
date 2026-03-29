@@ -21,6 +21,7 @@ const StudentRegistry = () => {
     const [managingFeesFor, setManagingFeesFor] = useState(null);
     const [editTotalFees, setEditTotalFees] = useState(0);
     const [editPaidFees, setEditPaidFees] = useState(0);
+    const [editReminderDate, setEditReminderDate] = useState('');
 
     const { updateStudentFees } = useData();
 
@@ -64,11 +65,12 @@ const StudentRegistry = () => {
         setManagingFeesFor(student);
         setEditTotalFees(student.totalFees || 50000);
         setEditPaidFees(student.paidFees || 0);
+        setEditReminderDate(student.feeReminderDate ? new Date(student.feeReminderDate).toISOString().split('T')[0] : '');
     };
 
     const handleFeeSubmit = async (e) => {
         e.preventDefault();
-        const res = await updateStudentFees(managingFeesFor._id, Number(editTotalFees), Number(editPaidFees));
+        const res = await updateStudentFees(managingFeesFor._id, Number(editTotalFees), Number(editPaidFees), editReminderDate);
         if (res.success) {
             alert('Fees updated successfully!');
             setManagingFeesFor(null);
@@ -261,6 +263,19 @@ const StudentRegistry = () => {
                                     onChange={(e) => setEditPaidFees(e.target.value)}
                                     required
                                 />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium mb-1 flex items-center gap-2">
+                                    Reminder Date
+                                    <span className="text-[10px] bg-blue-500/20 text-blue-400 px-1.5 py-0.5 rounded uppercase tracking-wider">Email Blast</span>
+                                </label>
+                                <input
+                                    type="date"
+                                    className="w-full bg-black/50 border border-white/10 rounded-lg px-3 py-3 text-white focus:ring-2 focus:ring-blue-400 transition-all font-sans"
+                                    value={editReminderDate}
+                                    onChange={(e) => setEditReminderDate(e.target.value)}
+                                />
+                                <p className="text-[10px] text-gray-500 mt-1 italic">An automatic email will be sent on this date to the parent</p>
                             </div>
                             <div className="bg-white/5 p-4 rounded-lg flex justify-between items-center mt-6">
                                 <span className="text-gray-400">Balance Due:</span>

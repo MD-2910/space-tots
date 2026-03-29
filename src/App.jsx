@@ -17,8 +17,7 @@ import AdminDashboard from './pages/AdminDashboard';
 import UserManagement from './pages/UserManagement';
 import TeacherAttendance from './pages/TeacherAttendance';
 import ParentFees from './pages/ParentFees';
-
-
+import About from './pages/About';
 
 import { DataProvider } from './context/DataContext';
 
@@ -47,6 +46,7 @@ function App() {
               <Route path="/attendance" element={<Attendance />} />
               <Route path="/dashboard-stats" element={<AttendanceDashboard />} />
               <Route path="/fees" element={<ParentFees />} />
+              <Route path="/about" element={<About />} />
 
               {/* Admin Specific Routes */}
               <Route path="/admin/dashboard" element={<AdminDashboard />} />

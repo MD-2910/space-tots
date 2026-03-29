@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 import ClassFilter from '../components/ClassFilter';
-import { X, Trash2 } from 'lucide-react';
+import { X, Trash2, Download } from 'lucide-react';
 
 import PostForm from '../components/PostForm';
 
@@ -20,9 +20,28 @@ const Gallery = () => {
     const isAdmin = user?.role === 'admin';
     const canPost = isAdmin || user?.role === 'teacher';
 
+    const handleDownload = async (img) => {
+        try {
+            const imageUrl = img.url.startsWith('http') ? img.url : `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${img.url}`;
+            const response = await fetch(imageUrl);
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = img.caption || 'space-adventure.jpg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(url);
+        } catch (error) {
+            console.error('Download failed:', error);
+            alert('Mission failure: Could not download the image. Please check your data core.');
+        }
+    };
+
     return (
         <div className="max-w-6xl mx-auto">
-            <h1 className="text-4xl font-bold mb-8">Galaxy Gallery</h1>
+            <h1 className="text-3xl md:text-4xl font-bold mb-8">Galaxy Gallery</h1>
 
             {canPost && <PostForm initialType="gallery" />}
 
@@ -40,7 +59,7 @@ const Gallery = () => {
                         >
                             <div className="absolute inset-0 bg-space-light animate-pulse" /> {/* Placeholder while loading */}
                             <img
-                                src={img.url.startsWith('http') ? img.url : `http://localhost:5000${img.url}`}
+                                src={img.url.startsWith('http') ? img.url : `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${img.url}`}
                                 alt={img.caption}
                                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 relative z-10"
                             />
@@ -60,6 +79,17 @@ const Gallery = () => {
                                     <Trash2 size={16} />
                                 </button>
                             )}
+
+                            <button
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleDownload(img);
+                                }}
+                                className="absolute bottom-2 right-2 z-30 bg-space-accent/80 hover:bg-space-accent text-white p-2 rounded-full opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all flex items-center justify-center"
+                                title="Download Image"
+                            >
+                                <Download size={16} />
+                            </button>
                         </div>
                     ))
                 )}
@@ -73,10 +103,19 @@ const Gallery = () => {
                     </button>
                     <div className="max-w-4xl w-full max-h-[90vh] relative" onClick={(e) => e.stopPropagation()}>
                         <img
-                            src={selectedImage.url.startsWith('http') ? selectedImage.url : `http://localhost:5000${selectedImage.url}`}
+                            src={selectedImage.url.startsWith('http') ? selectedImage.url : `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${selectedImage.url}`}
                             alt={selectedImage.caption}
                             className="w-full h-full object-contain rounded-lg shadow-2xl border border-white/10"
                         />
+                        <div className="absolute top-4 left-4">
+                             <button
+                                onClick={() => handleDownload(selectedImage)}
+                                className="bg-space-accent hover:opacity-90 text-white px-4 py-2 rounded-full flex items-center gap-2 shadow-lg transition-all"
+                            >
+                                <Download size={20} />
+                                <span className="font-bold uppercase text-xs tracking-wider">Download</span>
+                            </button>
+                        </div>
                         <div className="absolute bottom-4 left-0 right-0 text-center">
                             <span className="bg-black/50 text-white px-4 py-2 rounded-full backdrop-blur-md">
                                 {selectedImage.caption}

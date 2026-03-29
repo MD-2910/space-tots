@@ -32,6 +32,9 @@ const studentSchema = new mongoose.Schema({
     paidFees: {
         type: Number,
         default: 0
+    },
+    feeReminderDate: {
+        type: Date
     }
 }, { timestamps: true });
 

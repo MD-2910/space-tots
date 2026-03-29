@@ -21,6 +21,7 @@ export const DataProvider = ({ children }) => {
     const [gallery, setGallery] = useState([]);
     const [teachers, setTeachers] = useState([]);
     const [users, setUsers] = useState([]);
+    const [schoolInfo, setSchoolInfo] = useState(null);
 
     // --- Data Fetching ---
     const fetchStudents = async () => {
@@ -65,11 +66,21 @@ export const DataProvider = ({ children }) => {
         }
     };
 
+    const fetchSchoolInfo = async () => {
+        try {
+            const data = await api('/school-info');
+            setSchoolInfo(data);
+        } catch (err) {
+            console.error('Error fetching school info:', err);
+        }
+    };
+
     useEffect(() => {
         fetchStudents();
         fetchNotices();
         fetchGallery();
         fetchUsers();
+        fetchSchoolInfo();
     }, [user]);
 
     // --- Actions ---
@@ -130,11 +141,11 @@ export const DataProvider = ({ children }) => {
         }
     };
 
-    const updateStudentFees = async (id, totalFees, paidFees) => {
+    const updateStudentFees = async (id, totalFees, paidFees, feeReminderDate) => {
         try {
             await api(`/students/${id}/fees`, {
                 method: 'PUT',
-                body: JSON.stringify({ totalFees, paidFees }),
+                body: JSON.stringify({ totalFees, paidFees, feeReminderDate }),
             });
             fetchStudents();
             return { success: true };
@@ -266,6 +277,20 @@ export const DataProvider = ({ children }) => {
         }
     };
 
+    const updateSchoolInfo = async (content) => {
+        try {
+            const newInfo = await api('/school-info', {
+                method: 'PUT',
+                body: JSON.stringify({ content })
+            });
+            setSchoolInfo(newInfo);
+            return { success: true };
+        } catch (err) {
+            console.error('Error updating school info:', err);
+            return { success: false, message: err.message };
+        }
+    };
+
     return (
         <DataContext.Provider value={{
             students, addStudent, deleteStudent, updateStudentFees,
@@ -274,6 +299,7 @@ export const DataProvider = ({ children }) => {
             users, addUser, deleteUser, fetchUsers,
             teachers, saveTeacherAttendance, getTeacherAttendance,
             attendance, saveAttendance, getAttendance,
+            schoolInfo, fetchSchoolInfo, updateSchoolInfo,
             fetchNotices, fetchGallery, fetchStudents,
             CLASSES
         }}>

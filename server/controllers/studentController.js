@@ -69,12 +69,13 @@ exports.deleteStudent = async (req, res, next) => {
 // Update student fees (Admin specific)
 exports.updateFees = async (req, res, next) => {
     try {
-        const { totalFees, paidFees } = req.body;
+        const { totalFees, paidFees, feeReminderDate } = req.body;
         const student = await Student.findById(req.params.id);
         if (!student) return res.status(404).json({ message: 'Student not found' });
 
         if (totalFees !== undefined) student.totalFees = totalFees;
         if (paidFees !== undefined) student.paidFees = paidFees;
+        if (feeReminderDate !== undefined) student.feeReminderDate = feeReminderDate;
 
         await student.save();
         res.json(student);

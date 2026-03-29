@@ -25,14 +25,14 @@ const Dashboard = () => {
         <div className="max-w-4xl mx-auto">
             <div className="flex justify-between items-start">
                 <div className="flex-1 text-center sm:text-left">
-                    <h1 className="text-4xl font-bold mb-1">
+                    <h1 className="text-2xl md:text-4xl font-bold mb-1">
                         Welcome, <span className="text-space-accent">{user?.name || 'Explorer'}</span>!
                         <span className="ml-3 text-sm bg-white/10 px-3 py-1 rounded-full text-gray-300 border border-white/10 align-middle">
                             {user?.role?.toUpperCase()}
                         </span>
                     </h1>
                     <p className="text-xs text-space-accent font-bold tracking-[0.3em] uppercase mb-4">Hopperz N Jumperz Academy</p>
-                    <p className="text-xl text-gray-300">Current Mission Status: <span className="text-green-400 font-bold">ACTIVE</span></p>
+                    <p className="text-base md:text-xl text-gray-300">Current Mission Status: <span className="text-green-400 font-bold">ACTIVE</span></p>
                 </div>
                 <div className="hidden sm:block">
                     <Mascot size="w-32" />
@@ -48,9 +48,9 @@ const Dashboard = () => {
 
             <div className="grid md:grid-cols-2 gap-6">
                 {/* Recent Notices */}
-                <div className="glass-panel p-6 hover:border-space-accent/50 transition-colors group">
+                <div className="glass-panel p-4 md:p-6 hover:border-space-accent/50 transition-colors group">
                     <div className="flex justify-between items-center mb-4">
-                        <h2 className="text-2xl font-bold flex items-center gap-2">
+                        <h2 className="text-xl md:text-2xl font-bold flex items-center gap-2">
                             <Bell className="text-space-stars" />
                             Latest Notices
                         </h2>
@@ -82,9 +82,9 @@ const Dashboard = () => {
                 </div>
 
                 {/* Recent Gallery */}
-                <div className="glass-panel p-6 hover:border-space-accent/50 transition-colors group">
+                <div className="glass-panel p-4 md:p-6 hover:border-space-accent/50 transition-colors group">
                     <div className="flex justify-between items-center mb-4">
-                        <h2 className="text-2xl font-bold flex items-center gap-2">
+                        <h2 className="text-xl md:text-2xl font-bold flex items-center gap-2">
                             <ImageIcon className="text-pink-400" />
                             Galaxy Gallery
                         </h2>

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useData } from '../context/DataContext';
 import { useAuth } from '../context/AuthContext';
-import { IndianRupee, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { IndianRupee, AlertCircle, CheckCircle2, Calendar } from 'lucide-react';
 
 const ParentFees = () => {
     const { user } = useAuth();
@@ -83,6 +83,19 @@ const ParentFees = () => {
                                         />
                                     </div>
                                 </div>
+
+                                {/* Reminder Date */}
+                                {student.feeReminderDate && !isFullyPaid && (
+                                    <div className="mt-6 flex items-center gap-3 bg-yellow-500/10 border border-yellow-500/20 rounded-xl px-4 py-3">
+                                        <Calendar size={18} className="text-yellow-400 shrink-0" />
+                                        <div>
+                                            <p className="text-yellow-400 text-xs uppercase tracking-wider font-bold">Payment Due Date</p>
+                                            <p className="text-white font-mono text-sm">
+                                                {new Date(student.feeReminderDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+                                            </p>
+                                        </div>
+                                    </div>
+                                )}
                             </div>
                         );
                     })}
